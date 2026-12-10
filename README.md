@@ -61,14 +61,6 @@ conda activate HyFunc
 cd codes
 ```
 
-The repository does **not** currently ship a HyFunc `requirements.txt` or a
-validated dependency lockfile. The HyFunc scripts import PyTorch, Transformers,
-NumPy, and tqdm; the Transformers Trainer also requires Accelerate. Install
-versions compatible with your CUDA/PyTorch environment before running training.
-The included Gorilla dependency files are for upstream projects, not a HyFunc
-environment specification. Training uses BF16 and model/device settings that
-must match your hardware.
-
 ### Datasets and models
 
 Download the training dataset from
@@ -118,16 +110,6 @@ python LMS_SFT.py
 python dynamic_templating.py
 ```
 
-**Current reproduction limits:** model/data paths and dimensions in steps 2-4
-are configured in the scripts, not CLI flags. The inference example reads a
-specific BFCL record and uses its `true_func_info` to construct templates; it is
-not an annotation-free end-to-end deployment. The retriever's threshold-hit
-output uses `functions`, while this example expects `function`, so their output
-contract needs alignment before combining them. Check the inference model path
-against your trained checkpoint. The paper describes an extended vLLM engine;
-the public `codes/` example uses Transformers and does not include that engine
-extension. These documentation changes do not resolve those research-code gaps.
-
 ## Citation
 
 If you use HyFunc's method, code, or experimental findings in research, please
@@ -154,14 +136,3 @@ The preprint is [arXiv:2602.13665](https://arxiv.org/abs/2602.13665).
 Bibliographic metadata can be checked against the
 [DBLP conference record](https://dblp.org/rec/conf/kdd/LiaoLX26).
 Credit upstream datasets, models, and evaluation tools separately when using them.
-
-## Reuse and discoverability
-
-There is currently no root-level license for HyFunc; do not assume the included
-Gorilla license grants rights to all HyFunc code. Confirm reuse permissions with
-the maintainers and review upstream licenses before redistribution.
-
-For project-site publishing, GitHub About/topics settings, and search-indexing
-steps, see the [maintainer discoverability guide](docs/discoverability.md).
-The site becomes available only after GitHub Pages is enabled; search indexing,
-ranking, and agent recommendations are controlled by external services.
